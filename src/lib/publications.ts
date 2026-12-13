@@ -108,6 +108,54 @@ export function descriptionFromHtml(html: string, max = 155): string {
 // Search-result title and description for articles whose default ones (preview title, first
 // paragraph) under-perform. SEO only: never shown on the page itself.
 const SEO_OVERRIDES: Record<string, Partial<Record<Locale, { title: string; description: string }>>> = {
+  "appointment-difficulty": {
+    fr: {
+      title: "Rendez-vous en préfecture impossible : quelles solutions ?",
+      description:
+        "Impossible d’obtenir un rendez-vous en préfecture pour votre titre de séjour ? Courrier à la préfecture ou référé devant le tribunal administratif : vos options.",
+    },
+    en: {
+      title: "Can't Get a Prefecture Appointment? Your Options in France",
+      description:
+        "Cannot book a prefecture appointment for your residence permit? Write to the prefecture or file an urgent référé before the administrative court: your options.",
+    },
+  },
+  "jobs-in-tension": {
+    fr: {
+      title: "Régularisation par le travail : métiers en tension 2025",
+      description:
+        "Régularisation par le travail : liste des métiers en tension de mai 2025, 12 mois d’activité sur 24, 3 ans de résidence en France et constitution du dossier.",
+    },
+    en: {
+      title: "Regularization Through Work in France: Shortage Occupations 2025",
+      description:
+        "Regularization through work: the May 2025 shortage occupations list, 12 months of work in 24, 3 years of residence in France and how to build the file.",
+    },
+  },
+  "obtaining-french-nationality": {
+    fr: {
+      title: "Naturalisation française : conditions, procédure et recours",
+      description:
+        "Naturalisation française par décret : conditions d’éligibilité, résidence de 5 ans, dépôt du dossier, décision, et recours en cas d’ajournement ou de refus.",
+    },
+    en: {
+      title: "French Naturalization: Conditions, Procedure and Appeals",
+      description:
+        "French naturalization by decree: eligibility conditions, 5 years of residence, filing the application, the decision, and appeals after a postponement or refusal.",
+    },
+  },
+  "french-entrepreneur-visa": {
+    fr: {
+      title: "Visa entrepreneur en France 2026 : conditions et procédure",
+      description:
+        "Visa entrepreneur en France : carte Entrepreneur ou Talent Porteur de projet, investissement de 30 000 €, nouvelles pièces 2026 et erreurs à éviter.",
+    },
+    en: {
+      title: "French Entrepreneur Visa 2026: Conditions and Procedure",
+      description:
+        "French entrepreneur visa: Entrepreneur or Talent Project Holder permit, the €30,000 investment, new 2026 supporting documents and mistakes to avoid.",
+    },
+  },
   "seasonal-employee-visa": {
     fr: {
       title: "Travailleur saisonnier en France : un cadre strict",

@@ -61,7 +61,7 @@ export default async function Layout({ children, params }: { children: React.Rea
     about: { "@type": "Thing", name: category },
     articleSection: category,
     image: `${SITE_URL}${FIRM.ogImage}`,
-    author: { "@type": "Person", "@id": `${SITE_URL}/#sarah-haidar`, name: FIRM.lawyer, url: localizedUrl("en", "/aboutMe") },
+    author: { "@type": "Person", "@id": `${SITE_URL}/#sarah-haidar`, name: FIRM.lawyer, url: localizedUrl(locale, "/aboutMe") },
     publisher: { "@id": `${SITE_URL}/#firm` },
   };
 
