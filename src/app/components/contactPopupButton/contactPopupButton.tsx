@@ -4,12 +4,14 @@ import { Button, Popover, Typography } from "@mui/material";
 import { AlternateEmail, Call, Instagram, LocationPin, Person } from "@mui/icons-material";
 import { getLocaleSwitcherButtonStyle } from "@/styles/mainTheme";
 import jsonData from "@/data/contactPopupButton.json";
+import { track } from "@/lib/analytics";
 
 const ContactPopupButton: React.FC = () => {
     const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
 
     const handleClick = (event: React.MouseEvent<HTMLElement>) => {
         setAnchorEl(event.currentTarget);
+        track("contact_popup_open");
     };
 
     const handleClose = () => {
@@ -17,10 +19,12 @@ const ContactPopupButton: React.FC = () => {
     };
 
     const handleLocationClick = () => {
+        track("location_click");
         window.open(jsonData.locationGoogleMapsLink, '_blank')
     }
 
     const handleInstagramClick = () => {
+        track("instagram_click", { placement: "contact_popup" });
         window.open(jsonData.instagramUrl, '_blank', 'noopener,noreferrer')
     }
 
@@ -55,11 +59,11 @@ const ContactPopupButton: React.FC = () => {
                 }}
             >
                 <div className='contactButtonPopupContent'>
-                    <div className='contactButtonPopupContent_item'>
+                    <div className='contactButtonPopupContent_item' onClick={() => track("contact_email_click")}>
                         <AlternateEmail />
                         <p>{jsonData.email}</p>
                     </div>
-                    <div className='contactButtonPopupContent_item'>
+                    <div className='contactButtonPopupContent_item' onClick={() => track("contact_phone_click")}>
                         <Call />
                         <p>{jsonData.telephoneNumber}</p>
                     </div>

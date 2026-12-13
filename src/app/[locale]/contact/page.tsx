@@ -9,6 +9,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { isLocale } from "@/lib/seo";
 import { ALT } from "@/lib/seo-copy";
 import { SendEmail } from "@/app/actions"
+import { track } from "@/lib/analytics"
 
 interface formValuesObject {
     value: string,
@@ -79,6 +80,7 @@ export default function Contact() {
                 msg: formsValues["msg"].value
             }))).then((response) => {
                 if (response) {
+                    track("generate_lead", { form_name: "contact", method: "contact_form" });
                     alert(t(jsonData.formSection.submitSuccessMessageKey));
                     clearFormValues();
                 }
