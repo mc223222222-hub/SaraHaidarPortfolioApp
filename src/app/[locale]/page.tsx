@@ -5,6 +5,7 @@ import { ArrowRight } from '@mui/icons-material';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { localizedPath, isLocale } from '@/lib/seo';
 import { ALT, HIDDEN_H1 } from '@/lib/seo-copy';
+import OptimizedImg from "@/components/OptimizedImg";
 
 export default async function Home() {
 	const t = await getTranslations("homePage")
@@ -18,14 +19,14 @@ export default async function Home() {
 
 				<div className='page page_firstPage'>
 					<div className="imgContainer">
-						<img src={homePageData.firstPageSrc} alt={alt.eiffelTower} />
+						<OptimizedImg src={homePageData.firstPageSrc} alt={alt.eiffelTower} sizes="100vw" priority />
 					</div>
 					<div className='messageOverlayContainer'>
 						{
 							homePageData.firstPageWordsImgs.map((item, index) => {
 								return (
 									<div key={index} className={"imgContainer " + item.classname}>
-										<img src={item.src} alt="" />
+										<OptimizedImg src={item.src} alt="" sizes="14vw" />
 									</div>
 								)
 							})
@@ -50,7 +51,7 @@ export default async function Home() {
 							</div>
 						</div>
 						<div className='imgContainer portraitImg sideImgContainer'>
-							<img src={homePageData.secondPage.imgSrc} alt={alt.portrait} />
+							<OptimizedImg src={homePageData.secondPage.imgSrc} alt={alt.portrait} sizes="30vw" />
 						</div>
 					</div>
 				</div>
@@ -87,7 +88,7 @@ export default async function Home() {
 				<div className='page page_fourthPage'>
 					<div className='flex--row itemsContainer'>
 						<div className='imgContainer sideImgContainer'>
-							<img src={homePageData.fourthPage.sideImgSrc} alt={alt.ladyJustice} />
+							<OptimizedImg src={homePageData.fourthPage.sideImgSrc} alt={alt.ladyJustice} sizes="40vw" />
 						</div>
 						<div className='homePage_publications flex--row'>
 							<div className='card'>

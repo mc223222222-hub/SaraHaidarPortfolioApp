@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 import createNextIntlPlugin from 'next-intl/plugin';
 
 const nextConfig: NextConfig = {
+    // Smaller image files for visitors on slow or distant connections (see components/OptimizedImg).
+    images: { formats: ["image/avif", "image/webp"] },
     // Forces apex -> www so Google sees one host.
     async redirects() {
         return [

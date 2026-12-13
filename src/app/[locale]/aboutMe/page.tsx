@@ -6,6 +6,7 @@ import { isLocale } from "@/lib/seo";
 import { ALT, HIDDEN_H1 } from "@/lib/seo-copy";
 import jsonData from "../../../data/aboutMePageData.json"
 import JsonParagraphsDataFormatService from "@/services/JsonParagraphsHelper";
+import OptimizedImg from "@/components/OptimizedImg";
 
 export default function AboutMe() {
     const t = useTranslations("aboutMePage")
@@ -17,7 +18,7 @@ export default function AboutMe() {
             <div className="aboutMePage page">
                 <div className="flex--col titleImgContainer">
                     <div className="imgContainer">
-                        <img src={jsonData.portraitImgSrc} alt={ALT[locale].portrait} />
+                        <OptimizedImg src={jsonData.portraitImgSrc} alt={ALT[locale].portrait} sizes="40vw" />
                     </div>
                 </div>
                 <div className="aboutMeContent">
