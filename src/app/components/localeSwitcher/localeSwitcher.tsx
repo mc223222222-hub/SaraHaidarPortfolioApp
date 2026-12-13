@@ -8,6 +8,7 @@ import { Button } from '@mui/material';
 import { getLocaleSwitcherButtonStyle } from '@/styles/mainTheme';
 import { useEffect, useState } from 'react';
 import { Language } from '@mui/icons-material';
+import { track } from '@/lib/analytics';
 
 export default function LocaleSwitcher() {
 	const t = useTranslations('LocaleSwitcher');
@@ -19,6 +20,7 @@ export default function LocaleSwitcher() {
 	const toggleLocale = async (e: React.FormEvent) => {
 		let newLocale = locale == 'en' ? 'fr' : 'en';
 		if (locale != newLocale) {
+			track('language_switch', { language: newLocale });
 			router.replace(pathname, { locale: newLocale });
 		}
 		await changeLocale(newLocale);
