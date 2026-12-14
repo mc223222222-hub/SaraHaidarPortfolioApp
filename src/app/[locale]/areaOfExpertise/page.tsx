@@ -7,6 +7,7 @@ import { isLocale } from '@/lib/seo';
 import { ALT, HIDDEN_H1 } from '@/lib/seo-copy';
 import { Box, Tab, Tabs } from '@mui/material';
 import React from 'react';
+import OptimizedImg from "@/components/OptimizedImg";
 
 interface TabPanelProps {
     children?: React.ReactNode;
@@ -53,7 +54,7 @@ export default function AreaOfExpertise() {
             <div className='areaOfExpertisePage'>
                 <div className='introPage page'>
                     <div className='imgContainer'>
-                        <img src={jsonData.patternImgSrc} alt={ALT[locale].palaisDeJustice} />
+                        <OptimizedImg src={jsonData.patternImgSrc} alt={ALT[locale].palaisDeJustice} sizes="100vw" />
                     </div>
                     <h1 className='sr-only'>{HIDDEN_H1[locale].areaOfExpertise}</h1>
                     <p className='header glassBg'>{t('firstPageHeader')}</p>

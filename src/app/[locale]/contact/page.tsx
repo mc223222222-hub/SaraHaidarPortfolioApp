@@ -9,6 +9,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { isLocale } from "@/lib/seo";
 import { ALT } from "@/lib/seo-copy";
 import { SendEmail } from "@/app/actions"
+import OptimizedImg from "@/components/OptimizedImg";
 
 interface formValuesObject {
     value: string,
@@ -133,7 +134,7 @@ export default function Contact() {
                 </Box>
             </div>
             <div className="imgContainer">
-                <img src={jsonData.sideImgSrc} alt={ALT[locale].portrait} />
+                <OptimizedImg src={jsonData.sideImgSrc} alt={ALT[locale].portrait} sizes="30vw" />
             </div>
         </div>
     </>
